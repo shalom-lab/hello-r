@@ -36,6 +36,7 @@
 | [HelloR 第005期｜生存曲线、填补与中文作图](content/hello-r-0005.md) | 5 条：生存曲线、中文作图、Word 表格、多重填补与 R4DS |
 | [HelloR 第006期｜出版图、ROC与数据清理](content/hello-r-0006.md) | 5 条：出版图、森林图、模型表、ROC 与 Excel 清理 |
 | [HelloR 第007期｜期刊配色、热图与匹配](content/hello-r-0007.md) | 5 条：期刊配色、复杂热图、交互表、匹配与因果图 |
+| [HelloR 第008期｜Prism作图、相关图与流行病手册](content/hello-r-0008.md) | 5 条：Prism 作图、相关图、不确定度、数据探查与流行病学手册 |
 
 ## 目录结构
 
@@ -49,5 +50,6 @@ hello-r/
 ├── content/hello-r-0005.md
 ├── content/hello-r-0006.md
 ├── content/hello-r-0007.md
-└── images/0001|0002|0003|0004|0005|0006|0007/*.png|jpg|gif
+├── content/hello-r-0008.md
+└── images/0001|0002|0003|0004|0005|0006|0007|0008/*.png|jpg|gif
 ```
