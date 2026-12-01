@@ -1,0 +1,12 @@
+{
+  "name": "hello-r",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test scripts/wechat.test.mjs",
+    "wechat:preview": "node scripts/wechat.mjs preview",
+    "wechat:draft": "node scripts/wechat.mjs draft",
+    "wechat:mass": "node scripts/wechat.mjs mass"
+  }
+}
