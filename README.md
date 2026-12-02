@@ -2,13 +2,14 @@
 
 <div align="center">
 
-**分享可点的 R 仓库、教程与博文；先看见一种可能，用到时再深入。**
-
 [![GitHub](https://img.shields.io/badge/GitHub-shalom--lab%2Fhello--r-181717?logo=github)](https://github.com/shalom-lab/hello-r)
 [![R](https://img.shields.io/badge/R-language-276DC3?logo=r)](https://www.r-project.org/)
 [![WeChat](https://img.shields.io/badge/公众号-R语言与可视化-07C160?logo=wechat&logoColor=white)](wechat/README.md)
 
 </div>
+
+> 分享实用的 R 语言包、教程、博文等，记得收藏，用到再翻看。  
+> 兴趣是最好的老师，**HelloR** 帮你更快摸到 R 的乐趣！
 
 灵感来自 [HelloGitHub](https://github.com/521xueweihan/HelloGitHub)。英文社区已有 [R Weekly](https://rweekly.org/)（偏博客）；**HelloR** 专挑可点仓库，中文短介绍。
 
