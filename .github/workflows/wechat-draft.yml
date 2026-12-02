@@ -1,0 +1,52 @@
+name: Upload WeChat draft
+
+# 每周五 03:00（北京时间）上传最早尚未存草稿的一期；也可手动触发。
+on:
+  schedule:
+    - cron: "0 3 * * 5"
+      timezone: Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      issue_id:
+        description: 期号如 0008；留空取最早尚未存草稿的一期
+        required: false
+        type: string
+      theme_id:
+        description: 可选主题 ID（wechat/themes 文件名）；留空则自动轮换
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wechat-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Upload one HelloR draft
+        run: npm run wechat:draft -- "$ISSUE_ID" "$THEME_ID"
+        env:
+          ISSUE_ID: ${{ inputs.issue_id }}
+          THEME_ID: ${{ inputs.theme_id }}
+          TOKEN_CENTER_URL: ${{ secrets.TOKEN_CENTER_URL }}
+          TOKEN_CENTER_API_KEY: ${{ secrets.TOKEN_CENTER_API_KEY }}
+      - name: Commit state.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wechat/state.json
+          git diff --staged --quiet && exit 0
+          git commit -m "wechat: record HelloR draft state"
+          git pull --rebase origin HEAD
+          git push

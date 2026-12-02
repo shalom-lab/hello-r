@@ -19,5 +19,12 @@ renv/staging/
 *_cache/
 /.luarc.json
 
-# 微信密钥，勿提交
+# 依赖与微信密钥，勿提交
+node_modules/
 wechat/.env
+
+
+wechat/_cover-preview-*.jpg
+wechat/_cover-maker-out/
+wechat/cover-styles/
+

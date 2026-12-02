@@ -2,11 +2,20 @@
   "name": "hello-r",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test scripts/wechat.test.mjs",
     "wechat:preview": "node scripts/wechat.mjs preview",
     "wechat:draft": "node scripts/wechat.mjs draft",
-    "wechat:mass": "node scripts/wechat.mjs mass"
+    "wechat:mass": "node scripts/wechat.mjs mass",
+    "cover:list": "node scripts/cover-maker.mjs list",
+    "cover:preview-all": "node scripts/cover-maker.mjs preview-all",
+    "cover:stress": "node scripts/cover-maker.mjs stress"
+  },
+  "dependencies": {
+    "markmuse-wechat": "^1.2.0",
+    "sharp": "^0.33.5"
   }
 }

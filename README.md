@@ -13,7 +13,7 @@
 2. **配图**：须体现产品特殊界面/输出的截图或文档示例图；禁止 GitHub Open Graph / social preview 那种仓库名片图。图片放在 `images/期号/`  
 3. **文风**：`编号、[仓库名](url)：一句话钩子。` + 两三句说明  
 4. **每期标题**：形如 `# HelloR 第001期｜……`（要有「第」；期号三位；后接概括看点）。**微信公众号标题硬上限 64 字**（含标点与英文）；建议 **≤28 字**。README 目录表同步。  
-5. **公众号开场/落款**：面向公众号「R语言与可视化」。开头用第一人称（你好、欢迎……），点出 HelloR 与公众号；文末写欢迎关注/订阅「R语言与可视化」。
+5. **公众号开场/落款**：开场白统一为三段——欢迎语 +「先看见一种可能」理念 + 本期定位；落款欢迎关注「R语言与可视化」。微信脚本也会强制套用同一开场。
 
 没有图或没有链接的条目，不进当期。
 
@@ -41,20 +41,16 @@
 
 ## 微信图文
 
-公众号图文的预览、存草稿和群发见 [wechat/README.md](wechat/README.md)。草稿和群发是两个独立命令，不会在存草稿时群发。
+公众号图文见 [wechat/README.md](wechat/README.md)：排版与 RPost 同款（`markmuse-wechat`），推荐用 GitHub Actions 上传草稿/群发。往期链接片段统一维护在 [toc/](toc/)。
 
 ## 目录结构
 
 ```
 hello-r/
 ├── README.md
-├── content/hello-r-0001.md
-├── content/hello-r-0002.md
-├── content/hello-r-0003.md
-├── content/hello-r-0004.md
-├── content/hello-r-0005.md
-├── content/hello-r-0006.md
-├── content/hello-r-0007.md
-├── content/hello-r-0008.md
-└── images/0001|0002|0003|0004|0005|0006|0007|0008/*.png|jpg|gif
+├── content/hello-r-0001.md … hello-r-0008.md
+├── images/0001|…|0008/*.png|jpg|gif
+├── toc/图文-双列.html          # 往期链接 HTML，文末拼接
+├── wechat/themes/*.css         # 微信主题，轮换使用
+└── scripts/wechat.mjs
 ```

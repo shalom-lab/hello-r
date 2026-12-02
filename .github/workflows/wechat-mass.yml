@@ -1,0 +1,46 @@
+name: WeChat mass send
+
+# 每周五 11:30（北京时间）群发最早已草稿且未群发的一期；也可手动触发。
+on:
+  schedule:
+    - cron: "30 11 * * 5"
+      timezone: Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      issue_id:
+        description: 期号如 0008；留空取最早已草稿且未群发的一期
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wechat-mass
+  cancel-in-progress: false
+
+jobs:
+  mass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Mass send one drafted issue
+        run: npm run wechat:mass -- "$ISSUE_ID"
+        env:
+          ISSUE_ID: ${{ inputs.issue_id }}
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_API_KEY: ${{ secrets.RELAY_API_KEY }}
+      - name: Commit state.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wechat/state.json
+          git diff --staged --quiet && exit 0
+          git commit -m "wechat: record HelloR mass send"
+          git pull --rebase origin HEAD
+          git push
