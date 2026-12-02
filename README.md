@@ -1,4 +1,6 @@
-# HelloR
+<p align="center">
+  <img src="images/banner.png" alt="HelloR：分享实用的 R 语言包、教程与博文" width="100%">
+</p>
 
 <div align="center">
 
@@ -33,6 +35,7 @@
 ```text
 hello-r/
 ├── content/hello-r-XXXX.md   # 各期正文
+├── images/banner.png         # README 顶部横幅
 ├── images/XXXX/              # 当期配图
 ├── toc/                      # 公众号往期链接片段
 ├── wechat/themes/            # 微信正文主题 CSS
