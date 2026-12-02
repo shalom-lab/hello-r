@@ -13,7 +13,7 @@
 > 分享实用的 R 语言包、教程、博文等，记得收藏，用到再翻看。  
 > 兴趣是最好的老师，**HelloR** 帮你更快摸到 R 的乐趣！
 
-灵感来自 [HelloGitHub](https://github.com/521xueweihan/HelloGitHub)。英文社区已有 [R Weekly](https://rweekly.org/)（偏博客）；**HelloR** 专挑可点仓库，中文短介绍。
+灵感来自 [HelloGitHub](https://github.com/521xueweihan/HelloGitHub)。英文社区已有 [R Weekly](https://rweekly.org/)（偏博客）；**HelloR** 介绍具体的 R 项目，配中文短介绍。
 
 每条都有仓库链接，配图能看出产品本身的界面或输出。大约每期 5 则，公众号「R语言与可视化」每周五更新。
 
