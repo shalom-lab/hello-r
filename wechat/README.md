@@ -2,7 +2,7 @@
 
 把 `content/hello-r-XXXX.md` 发到公众号「R语言与可视化」（中控名 `epi-stats`）的**图文**草稿，需要时再**群发**。不是 daily-r 那种贴图（`newspic`）。
 
-排版与 RPost **同款**：`markmuse-wechat`（内部 Playwright/Chromium）+ `wechat/themes` 轮换。推荐在 **GitHub Actions** 跑草稿/群发（Actions 里会安装 Chromium）；本机需先 `npx playwright install chromium`。
+排版与 RPost **同款**：`markmuse-wechat`（内部 Playwright/Chromium）+ `wechat/themes` 轮换。草稿/预览经 `markmuse-wechat` 排版，需要 Playwright Chromium（draft workflow 会安装；本机先 `npx playwright install chromium`）。**群发**只调中转 API，不排版、不启动浏览器。
 
 ```bash
 npm test

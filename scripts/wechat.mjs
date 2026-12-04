@@ -326,6 +326,38 @@ export async function main() {
   const issue = selectIssue(issues, store, mode, wanted);
   if (!issue) { console.log('没有待处理的期号'); return; }
 
+  const state = store[issue.id] ||= {};
+  const save = () => {
+    fs.writeFileSync(`${statePath}.tmp`, JSON.stringify(store, null, 2) + '\n');
+    fs.renameSync(`${statePath}.tmp`, statePath);
+  };
+
+  // 群发只消费已有草稿 media_id，不排版、不生成封面、不启动 Playwright。
+  if (mode === 'mass') {
+    if (state.msg_id) { console.log(`${issue.id}: 已提交群发`); return; }
+    if (state.pending) throw new Error('上次请求结果不确定，请在微信后台核对并处理 wechat/state.json 的 pending 后再运行');
+    if (!state.media_id) throw new Error('必须先保存草稿');
+    const relayUrl = process.env.RELAY_URL;
+    const relayKey = process.env.RELAY_API_KEY;
+    if (!relayUrl || !relayKey) throw new Error('群发需要配置 RELAY_URL / RELAY_API_KEY');
+    state.pending = 'mass'; save();
+    const response = await fetch(`${relayUrl.replace(/\/$/, '')}/v1/mass/sendall`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${relayKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ app: APP, media_id: state.media_id, clientmsgid: `hellor-${issue.id}` }),
+      signal: AbortSignal.timeout(60000),
+    });
+    const relay = await response.json().catch(() => ({}));
+    if (!response.ok || relay.ok === false) throw new Error(`群发中转失败 HTTP ${response.status}`);
+    const result = relay.wechat || {};
+    if (result.errcode) throw new Error(`微信群发错误 ${result.errcode}: ${result.errmsg || ''}`);
+    if (result.msg_id == null) throw new Error('群发未返回 msg_id');
+    Object.assign(state, { msg_id: result.msg_id, msg_data_id: result.msg_data_id || null, mass_sent_at: new Date().toISOString() });
+    delete state.pending; save();
+    console.log(`${issue.id}: mass 完成（msg_id=${state.msg_id}）`);
+    return;
+  }
+
   const theme = themeArg ? resolveTheme(themeArg) : pickNextTheme(store);
   const tocHtml = loadTocHtml();
   const html = await convertIssueMarkdown(issue.md, theme.css, { tocHtml });
@@ -377,108 +409,80 @@ export async function main() {
     return;
   }
 
-  const state = store[issue.id] ||= {};
-  const save = () => {
-    fs.writeFileSync(`${statePath}.tmp`, JSON.stringify(store, null, 2) + '\n');
-    fs.renameSync(`${statePath}.tmp`, statePath);
-  };
   if (mode === 'draft' && state.media_id) { console.log(`${issue.id}: 草稿已存在`); return; }
-  if (mode === 'mass' && state.msg_id) { console.log(`${issue.id}: 已提交群发`); return; }
   if (state.pending) throw new Error('上次请求结果不确定，请在微信后台核对并处理 wechat/state.json 的 pending 后再运行');
 
-  if (mode === 'mass') {
-    if (!state.media_id) throw new Error('必须先保存草稿');
-    const relayUrl = process.env.RELAY_URL;
-    const relayKey = process.env.RELAY_API_KEY;
-    if (!relayUrl || !relayKey) throw new Error('群发需要配置 RELAY_URL / RELAY_API_KEY');
-    state.pending = 'mass'; save();
-    const response = await fetch(`${relayUrl.replace(/\/$/, '')}/v1/mass/sendall`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${relayKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ app: APP, media_id: state.media_id, clientmsgid: `hellor-${issue.id}` }),
-      signal: AbortSignal.timeout(60000),
-    });
-    const relay = await response.json().catch(() => ({}));
-    if (!response.ok || relay.ok === false) throw new Error(`群发中转失败 HTTP ${response.status}`);
-    const result = relay.wechat || {};
-    if (result.errcode) throw new Error(`微信群发错误 ${result.errcode}: ${result.errmsg || ''}`);
-    if (result.msg_id == null) throw new Error('群发未返回 msg_id');
-    Object.assign(state, { msg_id: result.msg_id, msg_data_id: result.msg_data_id || null, mass_sent_at: new Date().toISOString() });
-  } else {
-    const base = process.env.TOKEN_CENTER_URL;
-    const key = process.env.TOKEN_CENTER_API_KEY;
-    if (!base || !key) throw new Error('缺少 TOKEN_CENTER_URL / TOKEN_CENTER_API_KEY');
-    const endpoint = `${base.replace(/\/$/, '')}/access_token/${APP}`;
-    const headers = { 'X-Api-Key': key };
-    let token = await json(endpoint, { headers });
-    if (token.expired) token = await json(endpoint, { method: 'POST', headers });
-    if (!token.access_token || token.expired) throw new Error('中控未返回有效 token');
-    const tokenQ = encodeURIComponent(token.access_token);
-    state.images ||= {};
-    let htmlOut = html;
-    for (const img of files) {
-      const hash = createHash('sha256').update(img.bytes).digest('hex');
-      let url = state.images[img.rel]?.hash === hash ? state.images[img.rel].url : '';
-      if (!url) {
-        const result = await uploadForm(`https://api.weixin.qq.com/cgi-bin/media/uploadimg?access_token=${tokenQ}`, img.bytes, path.basename(img.file), img.type);
-        if (!result.url) throw new Error(`正文图片未返回 url：${img.rel}`);
-        url = result.url;
-        state.images[img.rel] = { hash, url };
-        save();
-      }
-      htmlOut = htmlOut.replaceAll(`src="${img.src}"`, `src="${url}"`);
-    }
-    if (!coverBuilt) {
-      throw new Error(coverTpl.requiresImage
-        ? '这一期没有可用于封面的图片（或改用 HELLO_R_COVER_TEMPLATE=swiss / signal / minimal 等无图模板）'
-        : '封面生成失败');
-    }
-    const coverHash = createHash('sha256').update(coverBuilt.bytes).digest('hex');
-    let thumb = state.cover?.hash === coverHash ? state.cover.media_id : '';
-    if (!thumb) {
-      const result = await uploadForm(
-        `https://api.weixin.qq.com/cgi-bin/material/add_material?type=image&access_token=${tokenQ}`,
-        coverBuilt.bytes,
-        `cover${coverBuilt.ext}`,
-        coverBuilt.type,
-      );
-      if (!result.media_id) throw new Error('封面未返回 media_id');
-      thumb = result.media_id;
-      state.cover = {
-        hash: coverHash,
-        media_id: thumb,
-        file: coverSource?.rel || null,
-        banner,
-        template: coverBuilt.template || coverTemplate,
-        squareTheme: coverBuilt.squareTheme || squareTheme,
-      };
+  const base = process.env.TOKEN_CENTER_URL;
+  const key = process.env.TOKEN_CENTER_API_KEY;
+  if (!base || !key) throw new Error('缺少 TOKEN_CENTER_URL / TOKEN_CENTER_API_KEY');
+  const endpoint = `${base.replace(/\/$/, '')}/access_token/${APP}`;
+  const headers = { 'X-Api-Key': key };
+  let token = await json(endpoint, { headers });
+  if (token.expired) token = await json(endpoint, { method: 'POST', headers });
+  if (!token.access_token || token.expired) throw new Error('中控未返回有效 token');
+  const tokenQ = encodeURIComponent(token.access_token);
+  state.images ||= {};
+  let htmlOut = html;
+  for (const img of files) {
+    const hash = createHash('sha256').update(img.bytes).digest('hex');
+    let url = state.images[img.rel]?.hash === hash ? state.images[img.rel].url : '';
+    if (!url) {
+      const result = await uploadForm(`https://api.weixin.qq.com/cgi-bin/media/uploadimg?access_token=${tokenQ}`, img.bytes, path.basename(img.file), img.type);
+      if (!result.url) throw new Error(`正文图片未返回 url：${img.rel}`);
+      url = result.url;
+      state.images[img.rel] = { hash, url };
       save();
     }
-    const body = payload(issue, htmlOut, thumb, coverBuilt.crops || null);
-    state.pending = 'draft'; save();
-    const result = await json(`https://api.weixin.qq.com/cgi-bin/draft/add?access_token=${tokenQ}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    });
-    if (!result.media_id) throw new Error('草稿未返回 media_id');
-    Object.assign(state, {
-      media_id: result.media_id,
-      drafted_at: new Date().toISOString(),
-      theme: theme.id,
-      cover_template: coverBuilt.template || coverTemplate,
-      square_theme: coverBuilt.squareTheme || squareTheme,
-    });
-    store[META_KEY] = {
-      ...(store[META_KEY] || {}),
-      lastTheme: theme.id,
-      lastCoverTemplate: coverBuilt.template || coverTemplate,
-      lastSquareTheme: coverBuilt.squareTheme || squareTheme,
-    };
+    htmlOut = htmlOut.replaceAll(`src="${img.src}"`, `src="${url}"`);
   }
+  if (!coverBuilt) {
+    throw new Error(coverTpl.requiresImage
+      ? '这一期没有可用于封面的图片（或改用 HELLO_R_COVER_TEMPLATE=swiss / signal / minimal 等无图模板）'
+      : '封面生成失败');
+  }
+  const coverHash = createHash('sha256').update(coverBuilt.bytes).digest('hex');
+  let thumb = state.cover?.hash === coverHash ? state.cover.media_id : '';
+  if (!thumb) {
+    const result = await uploadForm(
+      `https://api.weixin.qq.com/cgi-bin/material/add_material?type=image&access_token=${tokenQ}`,
+      coverBuilt.bytes,
+      `cover${coverBuilt.ext}`,
+      coverBuilt.type,
+    );
+    if (!result.media_id) throw new Error('封面未返回 media_id');
+    thumb = result.media_id;
+    state.cover = {
+      hash: coverHash,
+      media_id: thumb,
+      file: coverSource?.rel || null,
+      banner,
+      template: coverBuilt.template || coverTemplate,
+      squareTheme: coverBuilt.squareTheme || squareTheme,
+    };
+    save();
+  }
+  const body = payload(issue, htmlOut, thumb, coverBuilt.crops || null);
+  state.pending = 'draft'; save();
+  const result = await json(`https://api.weixin.qq.com/cgi-bin/draft/add?access_token=${tokenQ}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  if (!result.media_id) throw new Error('草稿未返回 media_id');
+  Object.assign(state, {
+    media_id: result.media_id,
+    drafted_at: new Date().toISOString(),
+    theme: theme.id,
+    cover_template: coverBuilt.template || coverTemplate,
+    square_theme: coverBuilt.squareTheme || squareTheme,
+  });
+  store[META_KEY] = {
+    ...(store[META_KEY] || {}),
+    lastTheme: theme.id,
+    lastCoverTemplate: coverBuilt.template || coverTemplate,
+    lastSquareTheme: coverBuilt.squareTheme || squareTheme,
+  };
   delete state.pending; save();
   console.log(
-    mode === 'mass'
-      ? `${issue.id}: mass 完成（msg_id=${state.msg_id}）`
-      : `${issue.id}: draft 完成（media_id=${state.media_id}, body=${theme.id}, cover=${state.cover_template || coverTemplate}+${state.square_theme || squareTheme}）`,
+    `${issue.id}: draft 完成（media_id=${state.media_id}, body=${theme.id}, cover=${state.cover_template || coverTemplate}+${state.square_theme || squareTheme}）`,
   );
 }
 
