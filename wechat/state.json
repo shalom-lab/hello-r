@@ -1,3 +1,44 @@
 {
-  "_meta": {}
+  "_meta": {
+    "lastTheme": "default",
+    "lastCoverTemplate": "photocard",
+    "lastSquareTheme": "dusk"
+  },
+  "0001": {
+    "images": {
+      "images/0001/esquisse.png": {
+        "hash": "79fe2fb9eb3732c69b70bf43f769e2e0a5592a5e0758b5418680a6044500b8ad",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNjjPbHg2AM5Rjicm5viaFkDLynQKiabE19VWpg6wANThJLXcAkyrLZ35OP5NQEPq4V9FWJsjDf5iaShxYwmUGhYmchCDshpm67mgKQ/0?from=appmsg"
+      },
+      "images/0001/gganimate.gif": {
+        "hash": "c95514dd1cfa3bd31e6a8fec3af2a953b42ed7838f6f2fbec895fa41773363bf",
+        "url": "http://mmbiz.qpic.cn/mmbiz_gif/icmTUTHt2LNgPhrLB8uDLmFzTwIlogbrlUD9FclGyAqSzaDCNcyT7xxFkajmP2XfGlqriaibrDdcicInd035ym7abpUgXnNlufJPvdsK2P5ztQM/0?from=appmsg"
+      },
+      "images/0001/tidyplots.png": {
+        "hash": "e10c6af9ba14039652e4464ec5099156305f07a217eb3b2c86244c349cffc0bc",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNiaENWERfn0lSAa7zrPEODeUhFkgOVnRKXErP5DVQnRbwo3ibZwQicVM0fVlu9RcQzsl4fliadxcjAy68JibHibIGyux0F0fcQf4stOw/0?from=appmsg"
+      },
+      "images/0001/patchwork.png": {
+        "hash": "d619514d1de608cd3b9b1fb2541f29ef53f73cbec56ef86d852490005304bf9c",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNj2mibYWO3SUmf1y06rfEUkV6QiaqGBlyDhOT1kIAT6OsNuNxo9YHu9icthf9YP9tps3zVXicnAWOTNuR2qFR72Xt971C8d2IOT5WY/0?from=appmsg"
+      },
+      "images/0001/r-color-palettes.png": {
+        "hash": "a979ed6c3c5c8890133e054fa172473f7ba1932d503b1d822fdcf0dd2b0f4a1f",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNj8g9wFVrglZQowgeTxY6xZwZ3icgu6AS21dRTZYR5SX6ACWDib0iaqEKJMb4AsTFe7rvKpJbTDDg9GX1S9s66WFlXpGKS28K3A4k/0?from=appmsg"
+      }
+    },
+    "cover": {
+      "hash": "d4e9c9f92f7ac51050c2da50a100556388ecea6cd72337b93d3a90a7d835c355",
+      "media_id": "xo75YzxRfYzP5y8Gb2reUYVO_x-ciwfwBy0AFKS6cspaiWSUeNsXC0lmCNkOWaHR",
+      "file": "images/0001/esquisse.png",
+      "banner": "HelloR 第001期",
+      "template": "photocard",
+      "squareTheme": "dusk"
+    },
+    "media_id": "xo75YzxRfYzP5y8Gb2reUb9b6NKx6dWQteINNqGAW92XggyddhEL5VvnWtP4nTl2",
+    "drafted_at": "2026-12-04T01:50:14.684Z",
+    "theme": "default",
+    "cover_template": "photocard",
+    "square_theme": "dusk"
+  }
 }
