@@ -39,6 +39,9 @@
     "drafted_at": "2026-12-04T01:50:14.684Z",
     "theme": "default",
     "cover_template": "photocard",
-    "square_theme": "dusk"
+    "square_theme": "dusk",
+    "msg_id": 1000000118,
+    "msg_data_id": 2247487802,
+    "mass_sent_at": "2026-12-04T04:56:22.914Z"
   }
 }
