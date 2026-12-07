@@ -29,6 +29,7 @@
 | [HelloR 第006期｜出版图、ROC与数据清理](content/hello-r-0006.md) | 5 条：出版图、森林图、模型表、ROC 与 Excel 清理 |
 | [HelloR 第007期｜期刊配色、热图与匹配](content/hello-r-0007.md) | 5 条：期刊配色、复杂热图、交互表、匹配与因果图 |
 | [HelloR 第008期｜Prism作图、相关图与流行病手册](content/hello-r-0008.md) | 5 条：Prism 作图、相关图、不确定度、数据探查与流行病学手册 |
+| [HelloR 第009期｜人口金字塔、Meta分析与Word输出](content/hello-r-0009.md) | 5 条：人口金字塔、标签防重叠、Meta 分析、Word 输出与统计学教材 |
 
 ## 🗂️ 目录结构
 
