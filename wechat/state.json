@@ -62,19 +62,7 @@
         "hash": "9ec854585708ad5b09f52f6612fbb0f8577b059a557aebf991f077f4c81e9261",
         "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNiaCg54tRNGLpQzYACGkwOCdEIrfVPCjHRMZ8WHTyD8OkJj3yElicQ2pO6Y9emWqjo6dbtpnV5879zKJMibIzvLrfkG6qsmmQyL4k/0?from=appmsg"
       }
-    },
-    "cover": {
-      "hash": "84a073e1ca68712c09f73d8b85bc48a01b6a6ccc6ed1c79ae4fb3125cf9d41dc",
-      "media_id": "xo75YzxRfYzP5y8Gb2reUduAyORYyePQao1QWfMdYzyv7j7zXm3KIu-eDYt5CZrX",
-      "file": "images/0002/gtsummary.png",
-      "banner": "HelloR 第002期",
-      "template": "swiss",
-      "squareTheme": "gold"
-    },
-    "media_id": "xo75YzxRfYzP5y8Gb2reUbC3jrn09FDOHmpK9RDphofcwniFBnBjyQxEmg6ShXOd",
-    "drafted_at": "2026-12-09T03:35:50.568Z",
-    "theme": "bamboo",
-    "cover_template": "swiss",
-    "square_theme": "gold"
+    }
   }
 }
+
