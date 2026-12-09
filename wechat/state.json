@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "lastTheme": "default",
-    "lastCoverTemplate": "photocard",
-    "lastSquareTheme": "dusk"
+    "lastTheme": "bamboo",
+    "lastCoverTemplate": "swiss",
+    "lastSquareTheme": "gold"
   },
   "0001": {
     "images": {
@@ -43,5 +43,38 @@
     "msg_id": 1000000118,
     "msg_data_id": 2247487802,
     "mass_sent_at": "2026-12-04T04:56:22.914Z"
+  },
+  "0002": {
+    "images": {
+      "images/0002/gtsummary.png": {
+        "hash": "5c1354e264581326baf9d1d48add53b029ff13dcf441934e4d09f4d5ab96200a",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNjuYvApjQMf6fxsqqzgZbI24BpNPqJUoUVqqkWECIcE9cWsQNDdBs8gfBerW8Y9jsldRVb9LUetaOe9xCHG31NGZjbxBGVZ610/0?from=appmsg"
+      },
+      "images/0002/vitae.png": {
+        "hash": "5eefea6e00e7fc9d5b4ced1488fedde19a4d84b9c103d8e6dac833f61f826c0d",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNhoUYe91sU5p3ECXSegTKkZxReRNHCGo0xiaRAbNzhic739niaG1qdZx8yrCAiazzjskB0vbTicEJN43Af6WTF327aIiaIKesOQWuiahw/0?from=appmsg"
+      },
+      "images/0002/easystats.png": {
+        "hash": "67519d449830c5111d2efc4aea1932cc05c0b1e3a141d3e0e21d3a521a7158a7",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNia7DXOMKPuUjv9yDGsicNJmhicK4LFw9HmeBPRBU6pghpNhqcrhbDMoMbQ88Aj9A9J5eKvJem6XhRIeia1zP7DWpPYTRR0px9Wsnk/0?from=appmsg"
+      },
+      "images/0002/ggalign.png": {
+        "hash": "9ec854585708ad5b09f52f6612fbb0f8577b059a557aebf991f077f4c81e9261",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNiaCg54tRNGLpQzYACGkwOCdEIrfVPCjHRMZ8WHTyD8OkJj3yElicQ2pO6Y9emWqjo6dbtpnV5879zKJMibIzvLrfkG6qsmmQyL4k/0?from=appmsg"
+      }
+    },
+    "cover": {
+      "hash": "84a073e1ca68712c09f73d8b85bc48a01b6a6ccc6ed1c79ae4fb3125cf9d41dc",
+      "media_id": "xo75YzxRfYzP5y8Gb2reUduAyORYyePQao1QWfMdYzyv7j7zXm3KIu-eDYt5CZrX",
+      "file": "images/0002/gtsummary.png",
+      "banner": "HelloR 第002期",
+      "template": "swiss",
+      "squareTheme": "gold"
+    },
+    "media_id": "xo75YzxRfYzP5y8Gb2reUbC3jrn09FDOHmpK9RDphofcwniFBnBjyQxEmg6ShXOd",
+    "drafted_at": "2026-12-09T03:35:50.568Z",
+    "theme": "bamboo",
+    "cover_template": "swiss",
+    "square_theme": "gold"
   }
 }
