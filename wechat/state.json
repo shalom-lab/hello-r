@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "lastTheme": "bamboo",
-    "lastCoverTemplate": "swiss",
-    "lastSquareTheme": "gold"
+    "lastTheme": "clay-paper",
+    "lastCoverTemplate": "signal",
+    "lastSquareTheme": "sky"
   },
   "0001": {
     "images": {
@@ -62,7 +62,19 @@
         "hash": "9ec854585708ad5b09f52f6612fbb0f8577b059a557aebf991f077f4c81e9261",
         "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNiaCg54tRNGLpQzYACGkwOCdEIrfVPCjHRMZ8WHTyD8OkJj3yElicQ2pO6Y9emWqjo6dbtpnV5879zKJMibIzvLrfkG6qsmmQyL4k/0?from=appmsg"
       }
-    }
+    },
+    "cover": {
+      "hash": "45779b78dbc0f459fd75cd801cbad04ed79a62d850ebf39dca907f7c0c9bfdf6",
+      "media_id": "xo75YzxRfYzP5y8Gb2reUaxDM55Bl_UNnvzcwBtoE1DxLs-iP2Wwva02rF3KgQb1",
+      "file": "images/0002/gtsummary.png",
+      "banner": "HelloR 第002期",
+      "template": "signal",
+      "squareTheme": "sky"
+    },
+    "media_id": "xo75YzxRfYzP5y8Gb2reUcjU17-Yc6nJJnXFCLJP0pb8GBEk9hUtfGEp4q36TR4W",
+    "drafted_at": "2026-12-10T17:33:10.238Z",
+    "theme": "clay-paper",
+    "cover_template": "signal",
+    "square_theme": "sky"
   }
 }
-
