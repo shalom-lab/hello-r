@@ -16,7 +16,7 @@ import {
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const APP = 'epi-stats';
-const TOC_FILE = path.join(root, 'toc', '图文-双列.html');
+const TOC_FILE = path.join(root, 'toc', '混合-for图文.html');
 const THEME_DIR = path.join(root, 'wechat', 'themes');
 const META_KEY = '_meta';
 export const COVER_WIDTH = COVER_W;
