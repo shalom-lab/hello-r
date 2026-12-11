@@ -1,9 +1,7 @@
 name: WeChat mass send
 
-# 每周五 11:30（北京时间 = UTC 周五 03:30）群发最早已草稿且未群发的一期；也可手动触发。
+# 每周五 11:30（北京时间）由 cf-gh-dispatch 触发；留空则由本仓脚本自己决定。
 on:
-  schedule:
-    - cron: "30 3 * * 5"
   workflow_dispatch:
     inputs:
       issue_id:

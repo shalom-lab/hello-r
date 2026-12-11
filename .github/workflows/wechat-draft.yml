@@ -1,9 +1,7 @@
 name: Upload WeChat draft
 
-# 每周五 03:00（北京时间 = UTC 周四 19:00）上传最早尚未存草稿的一期；也可手动触发。
+# 每周五 01:30（北京时间）由 cf-gh-dispatch 触发；留空则由本仓脚本自己决定。
 on:
-  schedule:
-    - cron: "0 19 * * 4"
   workflow_dispatch:
     inputs:
       issue_id:

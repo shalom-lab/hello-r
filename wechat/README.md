@@ -18,15 +18,15 @@ node scripts/wechat.mjs mass 0008
 
 ## 微信公众号草稿与群发排期
 
-每周五运行两次独立任务，按北京时间排期（cron 写成 UTC，避免时区字段兼容问题）。
+每周五由 cf-gh-dispatch 按北京时间分别触发两个 GitHub Actions 工作流，也支持手动运行。
 
-### 03:00 上传一篇草稿（`0 19 * * 4` UTC）
+### 01:30 上传一篇草稿
 
 - **定时选稿**：取 `content/` 中尚未写入 `wechat/state.json` 草稿（无 `media_id`）的最早一期。没有待上传期号就跳过。
 - **手动选稿**：在 GitHub Actions 的 [Upload WeChat draft](../.github/workflows/wechat-draft.yml) 中 Run workflow，填写 `issue_id`。可指定 `theme_id`，留空则正文主题、宽图模板、方图主题按序轮换（也可用环境变量强制指定）。
 - **上传成功后**：在 `wechat/state.json` 记录 `media_id`、`drafted_at`（UTC）、正文主题、封面宽图/方图搭配，并更新 `_meta.lastTheme` / `lastCoverTemplate` / `lastSquareTheme`。
 
-### 11:30 群发一篇（`30 3 * * 5` UTC）
+### 11:30 群发一篇
 
 - 从台账选已有 `media_id`、尚未 `msg_id` 的草稿，按期号从早到晚取一篇。
 - 即使当天凌晨没有上传成功，中午仍可发送以前的待发草稿。没有待发草稿就跳过。
