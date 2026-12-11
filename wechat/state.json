@@ -75,6 +75,9 @@
     "drafted_at": "2026-12-10T17:33:10.238Z",
     "theme": "clay-paper",
     "cover_template": "signal",
-    "square_theme": "sky"
+    "square_theme": "sky",
+    "msg_id": 1000000121,
+    "msg_data_id": 2247487827,
+    "mass_sent_at": "2026-12-11T03:31:18.658Z"
   }
 }
