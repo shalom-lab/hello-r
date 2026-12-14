@@ -74,3 +74,6 @@
 #markmuse pre:not(.hljs) {
   background: #242424;
 }
+
+/* 紧凑的正文开场；独立渲染的文末关注引用保留原间距。 */
+#markmuse > blockquote:first-child:not(:last-child) { margin-top: 0; }
