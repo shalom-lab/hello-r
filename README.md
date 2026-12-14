@@ -30,6 +30,7 @@
 | [HelloR 第007期｜期刊配色、热图与匹配](content/hello-r-0007.md) | 5 条：期刊配色、复杂热图、交互表、匹配与因果图 |
 | [HelloR 第008期｜Prism作图、相关图与流行病手册](content/hello-r-0008.md) | 5 条：Prism 作图、相关图、不确定度、数据探查与流行病学手册 |
 | [HelloR 第009期｜人口金字塔、Meta分析与Word输出](content/hello-r-0009.md) | 5 条：人口金字塔、标签防重叠、Meta 分析、Word 输出与统计学教材 |
+| [HelloR 第010期｜CONSORT流程图、交互图与决策曲线](content/hello-r-0010.md) | 5 条：CONSORT 流程图、决策曲线、交互图、浏览器运行 R 与 ModernDive |
 
 ## 🗂️ 目录结构
 
