@@ -111,6 +111,9 @@
     "drafted_at": "2026-12-17T03:01:29.056Z",
     "theme": "clear-blue",
     "cover_template": "cobalt",
-    "square_theme": "mint"
+    "square_theme": "mint",
+    "msg_id": 1000000129,
+    "msg_data_id": 2247487954,
+    "mass_sent_at": "2026-12-17T03:39:47.172Z"
   }
 }
