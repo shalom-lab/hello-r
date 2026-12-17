@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "lastTheme": "clay-paper",
-    "lastCoverTemplate": "signal",
-    "lastSquareTheme": "sky"
+    "lastTheme": "clear-blue",
+    "lastCoverTemplate": "cobalt",
+    "lastSquareTheme": "mint"
   },
   "0001": {
     "images": {
@@ -79,5 +79,38 @@
     "msg_id": 1000000121,
     "msg_data_id": 2247487827,
     "mass_sent_at": "2026-12-11T03:31:18.658Z"
+  },
+  "0003": {
+    "images": {
+      "images/0003/radiant.png": {
+        "hash": "5347fe63b8ae84d8a00cf4e6e3f86367a5193fa04cb6367d0421af56a3a0ae7a",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNgd6fvbBeNiaxZjmof8E8xBibpRL4PRFzlqV3z15Gel88yOP1uia8q8zxPeVrvcMevU2XzxhS8BOmiaAqZKV5RNFsgjia4r6AuhxJvM/0?from=appmsg"
+      },
+      "images/0003/rhino.png": {
+        "hash": "bb67a0a5acac458caab6e888199126f08b3324cf6de1fc0a044981396260d3bf",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNjhf3owUbHbuomBqSCADia73TRBVv5LKg67GH8pRwrTNfhFX7dHwnujFRIGGXCNK6LHsaRs4r7Hwp5Dk3koRpy1yu1f5AmbibZV4/0?from=appmsg"
+      },
+      "images/0003/ggplot2-20-journal-cases.jpg": {
+        "hash": "c1987a022e189d4d1c96abb5fad564727ebd391dd87ed458ece4b91cdba1e743",
+        "url": "http://mmbiz.qpic.cn/mmbiz_jpg/icmTUTHt2LNjG2L00wVShlR7MHibjxXw5GtI57IMkM13DqhrwOdYXFHSRu5LXvOzamz7tZMW7wqWNIma3H0AibYWlCBTVpFbBj23ILw3TT5Y9Y/0?from=appmsg"
+      },
+      "images/0003/geocompr.png": {
+        "hash": "5ae6e35d0465903b034bcf3d23dcba050ce6f3f38033fdcd508c1486c5f32b1f",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNgnia7fXGjbZsrIMyrG7F3B4PTn5H0og2icdR0FZLcecUg5U2W1TiaVPibOThC0XibcX6G6maaQXCXHdqGK0dMv12icwvsiaJ3qUwelsc/0?from=appmsg"
+      }
+    },
+    "cover": {
+      "hash": "40fe4573c579d468b7903c8be29f12214afe1fded6a83949e22c4a037b128dd5",
+      "media_id": "xo75YzxRfYzP5y8Gb2reUevu9xfYQR4cy3wcWgUw6tKzJ5PeLYO-s9LjKAZS_cVW",
+      "file": "images/0003/radiant.png",
+      "banner": "HelloR 第003期",
+      "template": "cobalt",
+      "squareTheme": "mint"
+    },
+    "media_id": "xo75YzxRfYzP5y8Gb2reUQdtFIrjTfti9rLaSeeXPTzGVU7NK894qyc6V_eKuzAI",
+    "drafted_at": "2026-12-17T03:01:29.056Z",
+    "theme": "clear-blue",
+    "cover_template": "cobalt",
+    "square_theme": "mint"
   }
 }
