@@ -31,6 +31,7 @@
 | [HelloR 第008期｜Prism作图、相关图与流行病手册](content/hello-r-0008.md) | 5 条：Prism 作图、相关图、不确定度、数据探查与流行病学手册 |
 | [HelloR 第009期｜人口金字塔、Meta分析与Word输出](content/hello-r-0009.md) | 5 条：人口金字塔、标签防重叠、Meta 分析、Word 输出与统计学教材 |
 | [HelloR 第010期｜CONSORT流程图、交互图与决策曲线](content/hello-r-0010.md) | 5 条：CONSORT 流程图、决策曲线、交互图、浏览器运行 R 与 ModernDive |
+| [HelloR 第011期｜泳道图、冲积图与偏倚风险图](content/hello-r-0011.md) | 5 条：泳道图、冲积图、统计标注图、偏倚风险图与 tinytable 表格 |
 
 ## 🗂️ 目录结构
 
