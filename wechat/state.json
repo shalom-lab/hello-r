@@ -151,6 +151,9 @@
     "drafted_at": "2026-12-23T17:33:36.626Z",
     "theme": "clear-sky",
     "cover_template": "paper",
-    "square_theme": "coral"
+    "square_theme": "coral",
+    "msg_id": 1000000134,
+    "msg_data_id": 2247487988,
+    "mass_sent_at": "2026-12-24T03:31:19.722Z"
   }
 }
