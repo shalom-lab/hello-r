@@ -32,6 +32,7 @@
 | [HelloR 第009期｜人口金字塔、Meta分析与Word输出](content/hello-r-0009.md) | 5 条：人口金字塔、标签防重叠、Meta 分析、Word 输出与统计学教材 |
 | [HelloR 第010期｜CONSORT流程图、交互图与决策曲线](content/hello-r-0010.md) | 5 条：CONSORT 流程图、决策曲线、交互图、浏览器运行 R 与 ModernDive |
 | [HelloR 第011期｜泳道图、冲积图与偏倚风险图](content/hello-r-0011.md) | 5 条：泳道图、冲积图、统计标注图、偏倚风险图与 tinytable 表格 |
+| [HelloR 第012期｜山脊图、UpSet图与再生数估计](content/hello-r-0012.md) | 5 条：山脊图、UpSet 图、协变量平衡、再生数估计与 kableExtra 表格 |
 
 ## 🗂️ 目录结构
 
