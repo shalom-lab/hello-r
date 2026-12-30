@@ -28,3 +28,6 @@ wechat/_cover-preview-*.jpg
 wechat/_cover-maker-out/
 wechat/cover-styles/
 
+
+# 往期档案站生成结果
+site/

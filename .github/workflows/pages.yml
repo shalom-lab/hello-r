@@ -1,0 +1,56 @@
+name: Build HelloR archive site
+
+# 往期档案站：从 content/ 和 images/ 生成 site/，再发布到 GitHub Pages。
+# 注意：本工作流不会自动开启 Pages。需要先在仓库 Settings → Pages 里把 Source 设为
+# GitHub Actions，之后推送到 master 或手动触发才会发布。
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'content/**'
+      - 'images/**'
+      - 'scripts/build-site.mjs'
+      - 'scripts/site.css'
+      - 'scripts/site-theme.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要完整历史，用来取每期首次加入的日期
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # 封面文字依赖中文字体
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: node scripts/build-site.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
