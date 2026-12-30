@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "lastTheme": "clear-sky",
-    "lastCoverTemplate": "paper",
-    "lastSquareTheme": "coral"
+    "lastTheme": "ink",
+    "lastCoverTemplate": "minimal",
+    "lastSquareTheme": "paper"
   },
   "0001": {
     "images": {
@@ -155,5 +155,42 @@
     "msg_id": 1000000134,
     "msg_data_id": 2247487988,
     "mass_sent_at": "2026-12-24T03:31:19.722Z"
+  },
+  "0005": {
+    "images": {
+      "images/0005/survminer.png": {
+        "hash": "6e3f18c781a39cfbf7a03efef812d670aae93d8b683c1ffae3f2dd24d9f8f6be",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNgGfuV6EXrVvluyyWSIQOOqKBUVKZUibQ7b8jUXhNOIlCwWUaFbDPRqyfPNruVtdwKJVDozEIw3qtniaNNZTGJjNWiab71P7icCdIg/0?from=appmsg"
+      },
+      "images/0005/showtext.png": {
+        "hash": "813e64139de63ea4cd39666157f020871692c6e455ce7b68d4a447526a3b8dad",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNh4Gv714lWFp7l8ZzjZqBib9xYgZeCSUHibu6EGF6CbUDggx4JIWiaAibs2ibXGqKRZbAMHlsxUZhbqejNBrlic0VwN94KKIaCSYoTy4/0?from=appmsg"
+      },
+      "images/0005/flextable.png": {
+        "hash": "83f3c69b888115f767b628fc885bff647307d8e92ffc6cc1c2083dcbad0c9ffd",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNhwGxPblgRAZrUcsJNRNtkBd3Kj7wTiaap84FeGVqyIPqSZxtlxpEsXRQMp3BmJRNTVEicBQDr3rQuaBOkqzfl3aeXguFicu1z6lw/0?from=appmsg"
+      },
+      "images/0005/mice.png": {
+        "hash": "61de5771de29051201335ffbff61ec55a4a997f858904b6d2f81a2e822ab0d63",
+        "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/icmTUTHt2LNiaBDGjF5TcKiaINOK6aVcMicgYWhWjib4JC7YXSicwBVDUmLZkFbja6BAURZaZCgy0wkjp8Ryr8BYJOTQtHyf7kHmevH1icHhT0Npr4/0?from=appmsg"
+      },
+      "images/0005/r4ds.png": {
+        "hash": "5cd0aa0b2fd455f817e0e77e0fc2f79b972a0e4e59f637771776d8839a203250",
+        "url": "http://mmbiz.qpic.cn/mmbiz_png/icmTUTHt2LNgMiaFvPe9bU6DE9a1x1aPEJws4QqgNnwC1pdGHJQX3VKvVXo4gd2orTUYGpPth7ACyRo8Z6ibFt9DQZAVelDmk084ibDyQVSCswY/0?from=appmsg"
+      }
+    },
+    "cover": {
+      "hash": "fb581333a6fa25b897fae8a3723554adf0d6ad720d05c28f7090a5b7b1ed531e",
+      "media_id": "xo75YzxRfYzP5y8Gb2reUXq9HNyHFe5zy8QFBkl1WJtxaqqssVtAHOtJ7olkG7i4",
+      "file": "images/0005/survminer.png",
+      "banner": "HelloR 第005期",
+      "template": "minimal",
+      "squareTheme": "paper"
+    },
+    "media_id": "xo75YzxRfYzP5y8Gb2reUQtFUaFeJeg_Erj3PWLsXLT_IiZQ-uJaGCLxaNKuggeU",
+    "drafted_at": "2026-12-30T17:31:42.795Z",
+    "theme": "ink",
+    "cover_template": "minimal",
+    "square_theme": "paper"
   }
 }
