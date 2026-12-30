@@ -183,6 +183,7 @@ img { max-width: 100%; height: auto; }
 .prose blockquote p { margin: 10px 0; }
 .prose ul { padding-left: 1.4em; }
 .prose code { font-family: "Noto Sans Mono CJK SC", ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--reader-soft); padding: 1px 6px; border-radius: 3px; }
+.prose .opening-key { font-weight: 400; color: var(--reader-link); background: color-mix(in srgb, var(--reader-link) 16%, transparent); padding: 0.12em 0.32em; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .prose a { border-bottom: 1px solid var(--link-line); }
 .prose figure { margin: 18px 0 34px; }
 .prose figure img { display: block; margin: 0 auto; background: #fff; border: 1px solid var(--rule); }

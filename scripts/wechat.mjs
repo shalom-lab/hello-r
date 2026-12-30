@@ -120,7 +120,7 @@ export function digestOf(md) {
   return (para || titleOf(md)).replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').trim().slice(0, 120);
 }
 
-/** 开场走引用块；与正文同一 markmuse 主题（batchConvert 同 css）。关键句试行内代码突出。 */
+/** 开场走引用块；与正文同一 markmuse 主题（batchConvert 同 css）。关键句在排版后改成主题色浅底，不加粗。 */
 export const OPENING_MD = [
   '> 欢迎来到「**R语言与可视化**」的系列栏目 **HelloR**。',
   '>',
@@ -228,6 +228,55 @@ export function loadTocHtml(tocPath = TOC_FILE) {
   return fs.readFileSync(tocPath, 'utf8').trim();
 }
 
+const OPENING_HIGHLIGHTS = [
+  '只有先看见一种可能，才会在遇到问题时想到这种可能。',
+  '让今天的偶然遇见，成为日后解决问题的灵感。',
+];
+
+function cssColorToHex(value) {
+  const text = String(value || '').trim();
+  if (/^#[0-9a-fA-F]{3,8}$/.test(text)) return text;
+  const m = text.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+  if (!m) return '';
+  return '#' + [m[1], m[2], m[3]].map(n => Number(n).toString(16).padStart(2, '0')).join('');
+}
+
+function hexToRgba(hex, alpha) {
+  let h = String(hex || '').replace('#', '');
+  if (h.length === 3) h = h.split('').map(c => c + c).join('');
+  const n = parseInt(h.slice(0, 6), 16);
+  if (!Number.isFinite(n)) return `rgba(0, 140, 168, ${alpha})`;
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+/** 取当期微信主题的强调色，优先用行内代码颜色。 */
+export function themeAccent(css) {
+  const text = String(css || '');
+  const code = text.match(/#markmuse p code,\s*#markmuse li code\s*\{([^}]*)\}/) || text.match(/#markmuse code\s*\{([^}]*)\}/);
+  const codeColor = code && code[1].match(/(?:^|;)\s*color:\s*([^;]+)/);
+  const fromCode = codeColor && cssColorToHex(codeColor[1]);
+  if (fromCode) return fromCode;
+  const quote = text.match(/#markmuse blockquote\s*\{([^}]*)\}/);
+  const border = quote && quote[1].match(/border-left:\s*[^;]*?(#[0-9a-fA-F]{3,8}|rgba?\([^)]+\))/);
+  const fromBorder = border && cssColorToHex(border[1]);
+  if (fromBorder) return fromBorder;
+  const strong = text.match(/#markmuse strong\s*\{([^}]*)\}/);
+  const strongColor = strong && strong[1].match(/#[0-9a-fA-F]{3,8}|rgba?\([^)]+\)/);
+  return (strongColor && cssColorToHex(strongColor[0])) || '#008ca8';
+}
+
+/** 微信排版后处理：开篇两句警句去掉行内代码样式，改成主题色文字加铺满字高的浅底。 */
+export function styleOpeningHighlights(html, themeCss) {
+  const accent = themeAccent(themeCss);
+  const wash = hexToRgba(accent, 0.16);
+  const style = `font-weight:400;color:${accent};background-color:${wash};padding:0.12em 0.32em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;`;
+  return String(html || '').replace(/<code\b[^>]*>([\s\S]*?)<\/code>/g, (all, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    if (!OPENING_HIGHLIGHTS.includes(text)) return all;
+    return `<span style="${style}">${inner}</span>`;
+  });
+}
+
 /** Markdown → markmuse-wechat（Playwright）排版；文末拼 toc，再拼固定关注语引用块。 */
 export async function convertIssueMarkdown(markdown, themeCss, { tocHtml = loadTocHtml() } = {}) {
   const prepared = prepareMarkdown(markdown);
@@ -237,7 +286,7 @@ export async function convertIssueMarkdown(markdown, themeCss, { tocHtml = loadT
     { markdown: prepared, css },
     { markdown: footerMd, css },
   ]);
-  return [bodyHtml, tocHtml, footerHtml].filter(Boolean).join('\n');
+  return [styleOpeningHighlights(bodyHtml, css), tocHtml, footerHtml].filter(Boolean).join('\n');
 }
 
 export function imageSrcs(html) {

@@ -412,7 +412,13 @@ function inline(text, rewriteUrl) {
     return '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>';
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + codes[Number(i)] + '</code>');
+  s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => {
+    const c = codes[Number(i)];
+    if (c === '只有先看见一种可能，才会在遇到问题时想到这种可能。' || c === '让今天的偶然遇见，成为日后解决问题的灵感。') {
+      return '<span class="opening-key">' + c + '</span>';
+    }
+    return '<code>' + c + '</code>';
+  });
   return s;
 }
 
